@@ -1,50 +1,31 @@
-# Week 3 - Titanic Model Comparison
+# Week 4 – Titanic Survival Prediction (Model Improvement)
 
-## Project objective
-Train two classification models on the Titanic dataset and compare them:
-1. Logistic Regression
-2. Random Forest Classifier
-
-## Dataset and features
-- Target: `survived` (0 = did not survive, 1 = survived)
-- Input features: `pclass`, `age`, `fare`, `sibsp`, `sex`
-- Split: 80% training and 20% testing (`random_state=42`, stratified)
-
-## Run on your computer
-1. Install Python 3.10 or newer.
-2. Open this folder in VS Code / Terminal.
-3. Install dependencies:
-   `pip install -r requirements.txt`
-4. Run:
-   `python train_models.py`
-
-The script downloads `titanic.csv` automatically if it is not already in the project folder.
-It saves the comparison table, classification reports, and confusion-matrix images in `outputs/`.
+## Project contents
+- `week4_titanic_improvement.py` – complete training, tuning, evaluation and chart-generation script.
+- `requirements.txt` – Python dependencies.
+- `outputs/` – generated metrics and charts after running the script.
 
 ## Run in Google Colab
-1. Upload `train_models.py` to Colab, or copy its code into a cell.
-2. Install dependencies with `!pip install -r requirements.txt` if using the requirements file.
-3. Run `!python train_models.py` after uploading the script.
-4. Save the notebook to your Google Drive and copy its share link into the report/submission.
+1. Open https://colab.research.google.com/
+2. Create a new notebook.
+3. Upload `week4_titanic_improvement.py` and run:
+   `!pip install -r requirements.txt`
+   `!python week4_titanic_improvement.py`
+4. The script downloads the Titanic dataset through Seaborn on first run. Internet access is required.
+5. Download the generated `outputs` folder and add your Colab notebook URL to the report.
 
-## Metrics
-- Accuracy: overall fraction of correct predictions.
-- Precision: among predicted survivors, fraction that actually survived.
-- Recall: among actual survivors, fraction correctly identified.
-- F1 score: harmonic mean of precision and recall.
-- Confusion matrix: counts of true negatives, false positives, false negatives, and true positives.
+## Run locally (Windows)
+```powershell
+py -m pip install -r requirements.txt
+py week4_titanic_improvement.py
+```
+
+## Methods
+1. Baseline Random Forest model.
+2. Improvement 1: GridSearchCV hyperparameter tuning.
+3. Improvement 2: feature engineering (`fare_per_person`).
+4. Evaluation on a held-out test set using accuracy, precision, recall and F1-score.
+5. Feature importance chart and confusion matrix.
 
 ## Important
-Actual scores are generated when the script runs. Do not copy estimated scores into the report. Use `outputs/model_comparison.csv` to fill in the report's results table and explain which model is better on your run. A higher F1 score is used as the default comparison criterion, while accuracy, precision, recall, and the confusion matrices should also be considered.
-
-
-## Actual Week 3 results (provided after running the experiment)
-
-Dataset shape: 891 rows x 6 columns. Test set: 179 rows.
-
-| Model | Accuracy | Precision | Recall | F1 Score |
-|---|---:|---:|---:|---:|
-| Logistic Regression | 0.8045 | 0.7656 | 0.7101 | 0.7368 |
-| Random Forest | 0.8212 | 0.7937 | 0.7246 | 0.7576 |
-
-Random Forest performed better on this test split because it achieved higher accuracy, precision, recall, and F1 score. Its confusion matrix was [[97, 13], [19, 50]], compared with Logistic Regression's [[95, 15], [20, 49]].
+The project uses a stratified 80/20 train-test split with a fixed random seed. The report contains your previously supplied baseline scores. Run the script to obtain the actual Week 4 tuned and engineered-model scores. Do not enter estimated scores as measured results.

@@ -1,0 +1,36 @@
+{
+    "dataset_rows": 891,
+    "train_rows": 712,
+    "test_rows": 179,
+    "baseline_random_forest": {
+        "accuracy": 0.8101,
+        "precision": 0.7612,
+        "recall": 0.7391,
+        "f1_score": 0.75
+    },
+    "gridsearch_random_forest": {
+        "accuracy": 0.8156,
+        "precision": 0.7812,
+        "recall": 0.7246,
+        "f1_score": 0.7519
+    },
+    "feature_engineering_plus_gridsearch": {
+        "accuracy": 0.8268,
+        "precision": 0.7969,
+        "recall": 0.7391,
+        "f1_score": 0.7669
+    },
+    "best_grid_parameters": {
+        "model__max_depth": 10,
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 5,
+        "model__n_estimators": 100
+    },
+    "best_engineered_grid_parameters": {
+        "model__max_depth": 10,
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 5,
+        "model__n_estimators": 100
+    },
+    "best_final_model": "GridSearchCV + fare_per_person"
+}
